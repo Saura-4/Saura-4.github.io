@@ -1,6 +1,6 @@
 # Saurav Chourasia
 
-> Final-year B.Tech Computer Science & Engineering student at VIT Bhopal University (2023–2027, CGPA 8.48/10), based in Bhopal, India. AI Backend Engineer open to full-time AI Engineer, GenAI, and Backend roles.
+> Final-year B.Tech Computer Science & Engineering student at VIT Bhopal University (2023–2027, CGPA 8.54/10), based in Bhopal, India. AI Backend Engineer open to full-time AI Engineer, GenAI, and Backend roles.
 
 ## Background & Focus
 - Started building AI tools to remove workflow friction, which led to realizing dependable LLM applications are mostly backend engineering.
@@ -18,14 +18,14 @@
 1. **Snip & Ask** (Chrome Extension)
    - Repo: https://github.com/Saura-4/Snip-Ask-Chrome-Extension
    - Store: https://chromewebstore.google.com/detail/snip-ask-ai-screen-assist/bhbmfojjmimjpdkebhhipkffjkcglofo
-   - Over 1,700+ active users and 75,000+ backend requests served.
+   - 5K+ installs, 1,800+ users on the Chrome Web Store, and 80K+ API requests served (currently handling 2K requests/day on a $0 stack).
    - Self-hosted Cloudflare Worker proxy with D1-backed rate limiting for Guest Mode, OCR-first model routing (text models before vision fallback), BYOK, and Compare Mode.
 2. **eSim AI Assistant** (FOSSEE, IIT Bombay)
    - PR: https://github.com/FOSSEE/eSim/pull/586
    - Deterministic netlist fact extraction, rule-based NgSpice error engine, and hybrid offline diagnostics.
 3. **Modular RAG & Retrieval Benchmark**
    - Repo: https://github.com/Saura-4/Modular-RAG-Evaluation-Framework
-   - Built from scratch with 6 chunking strategies, 4 retrieval strategies, and Recall@k, Precision@k, MRR, and NDCG@k benchmarked on BEIR SciFact, ArguAna, and NFCorpus across Gemini and Ollama.
+   - Built from scratch with 6 chunking strategies, 4 retrieval strategies, and Recall@k, Precision@k, MRR, and NDCG@k benchmarked on BEIR SciFact, ArguAna, and NFCorpus across Gemini and Ollama (with latency profiling showing semantic + reranking within 0.006 NDCG@5 of hybrid at 0.3s vs up to 1.5s/query, and BM25 scoring scaling from 0.17s to 1.19s across 3.6k–8.7k docs).
 4. **LLM ChatBot Backend**
    - Repo: https://github.com/Saura-4/llm-chatbot
    - Demo: https://llm-chatbot-blush.vercel.app/
