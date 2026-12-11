@@ -2,7 +2,7 @@
 // Checkout & Support Configuration
 // Replace DODO_CHECKOUT_URL with your live Dodo Payments checkout link.
 // ============================================================================
-const DODO_CHECKOUT_URL = "";
+const DODO_CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0Ntr4BhcvF7wcxPuiA7gc?quantity=1&redirect_url=https://sauravchourasia.me%2Fsnip-and-ask%2Fsuccess%2F&showDiscounts=false";
 const SUPPORT_EMAIL = "saurav04042004@gmail.com";
 const DISCORD_URL = "https://discord.gg/hUdshmSxET";
 
