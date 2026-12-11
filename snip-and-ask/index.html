@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snip &amp; Ask — AI Screen Assistant for Chrome | Saurav Chourasia</title>
+  <meta name="description" content="Capture any region or text on your screen for instant AI answers without switching tabs. Free Guest Mode, unlimited BYOK, or a one-time $5 Managed Credit Pack." />
+  <link rel="canonical" href="https://sauravchourasia.me/snip-and-ask/" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sauravchourasia.me/snip-and-ask/" />
+  <meta property="og:title" content="Snip &amp; Ask — AI Screen Assistant for Chrome" />
+  <meta property="og:description" content="Capture any region or text on your screen for instant AI answers without switching tabs." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Snip &amp; Ask — AI Screen Assistant for Chrome" />
+  <meta name="twitter:description" content="Capture any region or text on your screen for instant AI answers without switching tabs." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000000'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' fill='%23e8e8e8' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css?v=7" />
+</head>
+<body>
+
+  <a href="#top" class="skip-link visually-hidden">Skip to content</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">Saurav<span class="logo-dot">.</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks" aria-label="Primary">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#refund-policy">Refunds</a>
+          <a href="#terms">Terms</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#contact">Contact</a>
+          <a href="/">Portfolio</a>
+        </nav>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" tabindex="-1">
+
+    <section class="hero hero-compact">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-single">
+          <p class="hero-eyebrow anim" style="--d:.05s">Chrome Extension &middot; Instant Screen AI</p>
+          <h1 class="anim" style="--d:.12s">Snip &amp; Ask &mdash; AI Screen Assistant for Chrome<span class="accent">.</span></h1>
+          <p class="hero-desc anim" style="--d:.2s">
+            Capture any region or text on your screen for instant AI answers without switching tabs.
+          </p>
+          <div class="hero-cta anim" style="--d:.28s">
+            <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener" class="btn btn-primary">
+              Install on Chrome Web Store
+            </a>
+            <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension" target="_blank" rel="noopener" class="link-arrow">
+              GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener" class="link-arrow">
+              Discord
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="mono">01.</span> How It Works<i class="rule"></i></h2>
+        <div class="steps-grid" data-stagger>
+          <article class="box step-card reveal">
+            <span class="step-num">Step 01</span>
+            <h3>Install the extension</h3>
+            <p>Install Snip &amp; Ask from the Chrome Web Store.</p>
+          </article>
+          <article class="box step-card reveal">
+            <span class="step-num">Step 02</span>
+            <h3>Pick your access mode</h3>
+            <p>Choose free Guest Mode, bring your own API key (BYOK), or buy a one-time Managed Credit Key.</p>
+          </article>
+          <article class="box step-card reveal">
+            <span class="step-num">Step 03</span>
+            <h3>Activate and snip</h3>
+            <p>Paste the key in the extension popup settings and snip anything on screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="mono">02.</span> Pricing<i class="rule"></i></h2>
+        <p class="section-sub reveal">Start free with Guest Mode or your own API key, or grab a one-time Managed Credit Pack with zero setup and no recurring billing.</p>
+
+        <div class="pricing-grid" data-stagger>
+
+          <article class="box pricing-card reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Free</h3>
+                <p>Guest Mode &amp; Bring Your Own Key</p>
+              </div>
+              <span class="badge badge-dim">Free forever</span>
+            </div>
+            <div class="pricing-price-row">
+              <span class="pricing-price">$0</span>
+              <span class="pricing-period">/ no card required</span>
+            </div>
+            <ul class="pricing-list">
+              <li>Limited daily Guest Mode</li>
+              <li>Unlimited BYOK (Groq, Gemini, OpenAI, OpenRouter, Ollama &amp; more)</li>
+              <li>Local OCR + Side Panel + Compare Mode</li>
+            </ul>
+            <div class="pricing-cta">
+              <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener" class="btn btn-secondary">
+                Install Free
+              </a>
+            </div>
+          </article>
+
+          <article class="box pricing-card pricing-card--featured reveal">
+            <div class="pricing-head">
+              <div>
+                <h3>Managed Credit Pack</h3>
+                <p>Prepaid managed API credits</p>
+              </div>
+              <span class="badge">No subscription</span>
+            </div>
+            <div class="pricing-price-row">
+              <span class="pricing-price">$5</span>
+              <span class="pricing-period">one-time</span>
+            </div>
+            <ul class="pricing-list">
+              <li>Instant license key delivered via email &amp; on-screen after checkout</li>
+              <li>No external API key setup required</li>
+              <li>Access to <strong>Gemini 3.5 Flash-Lite</strong> (Fast, ~1,500+ typical snips) &amp; <strong>Gemini 4 Hydrogen</strong> (Smart, ~400+ typical snips)</li>
+              <li>Pay-as-you-go balance deducted by actual token usage &mdash; no auto-renewal, no expiry</li>
+            </ul>
+            <div class="pricing-cta">
+              <button type="button" id="buyCreditKeyBtn" class="btn btn-primary" aria-expanded="false" aria-controls="checkoutFallback">
+                Buy $5 Credit Key
+              </button>
+              <div id="checkoutFallback" class="checkout-fallback" role="status" hidden></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="policies" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal"><span class="mono">03.</span> Policies &amp; Support<i class="rule"></i></h2>
+        <div class="legal-grid" data-stagger>
+
+          <article id="refund-policy" class="box legal-card reveal">
+            <h3>Refund Policy</h3>
+            <p>
+              Full refund within 7 days of purchase if the license key is unused (0 requests made). Partially used or
+              depleted credit packs are non-refundable.
+            </p>
+            <p>
+              To request a refund, email
+              <a href="mailto:saurav04042004@gmail.com?subject=Snip%20%26%20Ask%20Refund%20Request" class="inline-accent-link">saurav04042004@gmail.com</a>
+              with your Dodo order ID.
+            </p>
+          </article>
+
+          <article id="terms" class="box legal-card reveal">
+            <h3>Terms of Service</h3>
+            <p>
+              Managed Credit Keys provide a prepaid, one-time AI usage balance for the Snip &amp; Ask Chrome extension
+              with no recurring charges.
+            </p>
+            <p>
+              Keys are for personal use; automated scraping or abuse may result in key revocation. Service availability
+              depends on upstream AI providers.
+            </p>
+          </article>
+
+          <article id="privacy" class="box legal-card reveal">
+            <h3>Privacy Policy</h3>
+            <p>
+              Snip &amp; Ask requires no user account or login. Screenshots and text are sent only when you request an
+              answer and are never stored on our servers.
+            </p>
+            <p>
+              Managed keys are stored locally in <code>chrome.storage.local</code> and stored only as SHA-256 hashes on
+              our Cloudflare Worker for balance/rate-limit enforcement. Payment processing and tax compliance are handled
+              by Dodo Payments as Merchant of Record.
+            </p>
+            <div class="legal-links">
+              <a href="https://github.com/Saura-4/Snip-Ask-Chrome-Extension/blob/main/PRIVACY_POLICY.md" target="_blank" rel="noopener" class="inline-accent-link">
+                Read full PRIVACY_POLICY.md &#8599;
+              </a>
+            </div>
+          </article>
+
+          <article id="contact" class="box legal-card reveal">
+            <h3>Contact &amp; Support</h3>
+            <p>
+              Need help with activation, billing, or a refund request? Reach out directly by email or join the community
+              Discord.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:saurav04042004@gmail.com">
+                saurav04042004@gmail.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener">
+                Discord
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Snip &amp; Ask by Saurav Chourasia &middot; <span id="year"></span></p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#refund-policy">Refund Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+        <a href="/">Portfolio</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+  </button>
+
+  <script src="/backgrounds.js?v=4" defer></script>
+  <script src="/script.js?v=6" defer></script>
+  <script src="/snip-and-ask/snip-and-ask.js?v=1" defer></script>
+</body>
+</html>

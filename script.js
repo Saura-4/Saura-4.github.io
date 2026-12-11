@@ -5,39 +5,45 @@ const sections = document.querySelectorAll("section[id]");
 const links = document.querySelectorAll(".nav-links a");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-menuBtn.addEventListener("click", () => {
-  const isOpen = menuBtn.classList.toggle("open");
-  navLinks.classList.toggle("open", isOpen);
-  menuBtn.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener("click", () => {
+    const isOpen = menuBtn.classList.toggle("open");
+    navLinks.classList.toggle("open", isOpen);
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
 
-links.forEach((link) =>
-  link.addEventListener("click", () => {
-    menuBtn.classList.remove("open");
-    navLinks.classList.remove("open");
-    menuBtn.setAttribute("aria-expanded", "false");
-  })
-);
+  links.forEach((link) =>
+    link.addEventListener("click", () => {
+      menuBtn.classList.remove("open");
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    })
+  );
+}
 
-window.addEventListener(
-  "scroll",
-  () => {
-    nav.classList.toggle("scrolled", window.scrollY > 10);
+if (nav) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      nav.classList.toggle("scrolled", window.scrollY > 10);
 
-    let current = "";
-    sections.forEach((section) => {
-      if (window.scrollY >= section.offsetTop - 140) current = section.id;
-    });
+      let current = "";
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 140) current = section.id;
+      });
 
-    links.forEach((link) => {
-      const isActive = link.getAttribute("href") === `#${current}`;
-      link.classList.toggle("active", isActive);
-      if (isActive) link.setAttribute("aria-current", "page");
-      else link.removeAttribute("aria-current");
-    });
-  },
-  { passive: true }
-);
+      links.forEach((link) => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+        const isActive = href === `#${current}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    },
+    { passive: true }
+  );
+}
 
 document.querySelectorAll("[data-stagger]").forEach((group) => {
   [...group.querySelectorAll(".reveal")].forEach((el, i) => {
@@ -64,13 +70,14 @@ if (reducedMotion) {
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 /* ================= Scroll progress bar ================= */
 
 const progressBar = document.getElementById("progressBar");
 
-if (!CSS.supports("animation-timeline", "scroll()") && !reducedMotion) {
+if (progressBar && !CSS.supports("animation-timeline", "scroll()") && !reducedMotion) {
   window.addEventListener(
     "scroll",
     () => {
@@ -85,7 +92,7 @@ if (!CSS.supports("animation-timeline", "scroll()") && !reducedMotion) {
 /* ================= Hero background: starfield ================= */
 
 const heroCanvas = document.getElementById("particles");
-const heroEl = heroCanvas.parentElement;
+const heroEl = heroCanvas ? heroCanvas.parentElement : null;
 
 const engine = {
   colors: { c1: "232,232,232", c2: "163,163,163" },
@@ -106,6 +113,7 @@ function readEngineColors() {
 }
 
 function sizeHeroCanvas() {
+  if (!heroCanvas || !heroEl) return;
   heroCanvas.width = heroEl.offsetWidth;
   heroCanvas.height = heroEl.offsetHeight;
 }
@@ -121,6 +129,7 @@ function bgLoop(now) {
 }
 
 function startBackground() {
+  if (!heroCanvas || !heroEl) return;
   cancelAnimationFrame(engine.raf);
   const factory = window.BACKGROUNDS && window.BACKGROUNDS.starfield;
   if (!factory) return;
@@ -134,28 +143,30 @@ function startBackground() {
   engine.raf = requestAnimationFrame(bgLoop);
 }
 
-heroEl.addEventListener("mousemove", (e) => {
-  const r = heroCanvas.getBoundingClientRect();
-  engine.mouse.x = e.clientX - r.left;
-  engine.mouse.y = e.clientY - r.top;
-  engine.mouse.over = true;
-});
-heroEl.addEventListener("mouseleave", () => { engine.mouse.over = false; });
+if (heroCanvas && heroEl) {
+  heroEl.addEventListener("mousemove", (e) => {
+    const r = heroCanvas.getBoundingClientRect();
+    engine.mouse.x = e.clientX - r.left;
+    engine.mouse.y = e.clientY - r.top;
+    engine.mouse.over = true;
+  });
+  heroEl.addEventListener("mouseleave", () => { engine.mouse.over = false; });
 
-window.addEventListener("resize", () => {
-  sizeHeroCanvas();
-  if (engine.instance && engine.instance.resize) engine.instance.resize();
-});
+  window.addEventListener("resize", () => {
+    sizeHeroCanvas();
+    if (engine.instance && engine.instance.resize) engine.instance.resize();
+  });
 
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) cancelAnimationFrame(engine.raf);
-  else if (!reducedMotion && engine.instance) {
-    cancelAnimationFrame(engine.raf);
-    engine.raf = requestAnimationFrame(bgLoop);
-  }
-});
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(engine.raf);
+    else if (!reducedMotion && engine.instance) {
+      cancelAnimationFrame(engine.raf);
+      engine.raf = requestAnimationFrame(bgLoop);
+    }
+  });
 
-startBackground();
+  startBackground();
+}
 
 /* ================= Count-up stats ================= */
 
@@ -259,10 +270,12 @@ if (blobs.length && !reducedMotion) {
 
 const toTop = document.getElementById("toTop");
 
-toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+if (toTop) {
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
 
-window.addEventListener(
-  "scroll",
-  () => toTop.classList.toggle("show", window.scrollY > 600),
-  { passive: true }
-);
+  window.addEventListener(
+    "scroll",
+    () => toTop.classList.toggle("show", window.scrollY > 600),
+    { passive: true }
+  );
+}
