@@ -3,54 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>License Key Ready — Snip &amp; Ask | Saurav Chourasia</title>
-  <meta name="description" content="Activate your Snip &amp; Ask Managed Credit Key in Chrome." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090909" />
+  <title>License Key Ready — Snip &amp; Ask</title>
+  <meta name="description" content="Activate your Snip &amp; Ask Managed Key in Chrome." />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#000000" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23000000'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' fill='%23e8e8e8' text-anchor='middle'%3ESC%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/snipask/snipask.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="128x128" href="../assets/icons/icon-128.png" />
+  <link rel="stylesheet" href="../snip-and-ask.css?v=3" />
 </head>
 <body>
 
-  <a href="#top" class="skip-link visually-hidden">Skip to content</a>
-  <div class="blob blob-1" aria-hidden="true"></div>
-  <div class="blob blob-2" aria-hidden="true"></div>
+  <a href="#main" class="skip-link visually-hidden">Skip to content</a>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="/snip-and-ask/" class="logo">Snip &amp; Ask<span class="logo-dot">.</span></a>
-      <div class="nav-right">
-        <nav class="nav-links" id="navLinks" aria-label="Primary">
-          <a href="/snip-and-ask/#pricing">Pricing</a>
-          <a href="/snip-and-ask/#refund-policy">Refunds</a>
-          <a href="/snip-and-ask/#contact">Support</a>
-          <a href="/">Portfolio</a>
+  <header class="sa-header">
+    <div class="sa-container sa-header-inner">
+      <a href="../index.html" class="sa-brand">
+        <span class="sa-brand-mark" aria-hidden="true">
+          <img src="../assets/logos/snipask/snipask.svg" alt="" width="48" height="48" />
+        </span>
+        <span class="sa-brand-name">Snip &amp; Ask</span>
+      </a>
+
+      <div class="sa-nav-wrap">
+        <nav class="sa-nav" id="saNav" aria-label="Primary">
+          <a href="../index.html#pricing">Managed Keys</a>
+          <a href="../index.html#refund-policy">Refunds</a>
+          <a href="../index.html#contact">Support</a>
+          <a href="../index.html" class="sa-nav-cta">Product Home</a>
         </nav>
-        <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-          <span></span><span></span><span></span>
+
+        <button type="button" class="sa-menu-btn" id="saMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="saNav">
+          <svg class="sa-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="sa-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="6" y1="18" x2="18" y2="6" />
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="top" tabindex="-1" class="success-shell">
-    <div class="container">
+  <main id="main" tabindex="-1" class="sa-success-main">
+    <div class="sa-container">
 
-      <section id="keySuccessView" class="box success-card" hidden>
-        <p class="hero-eyebrow" id="paymentStatusBadge">Purchase Complete</p>
-        <h1>Your Managed Credit Key is ready<span class="accent">.</span></h1>
-        <p class="success-lead">
-          Copy your license key below and paste it into Snip &amp; Ask to unlock Managed mode.
+      <section id="keySuccessView" class="sa-success-card" hidden>
+        <p class="sa-badge sa-badge-success" id="paymentStatusBadge">Purchase Complete</p>
+        <h1>Your Managed Key is ready</h1>
+        <p class="sa-success-lead">
+          Copy your license key below (it has also been sent to your email and billing portal) and activate it inside
+          the Snip &amp; Ask Chrome extension.
         </p>
 
-        <div class="key-box">
-          <code id="licenseKeyCode" class="key-code"></code>
-          <span class="copy">
-            <button type="button" class="copy-button" command="--copy" commandfor="licenseKeyCode">
+        <div class="sa-key-box">
+          <code id="licenseKeyCode" class="sa-key-code"></code>
+          <span class="sa-copy-wrap">
+            <button type="button" class="sa-copy-btn" command="--copy" commandfor="licenseKeyCode">
               <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -60,71 +74,114 @@
               </svg>
               <span>Copy Key</span>
             </button>
-            <span class="tip" role="status"></span>
+            <span class="sa-copy-tip" role="status"></span>
           </span>
         </div>
 
-        <h2 class="activation-title">How to activate your key</h2>
-        <ol class="activation-steps">
-          <li>Click the <strong>Snip &amp; Ask</strong> icon in Chrome</li>
-          <li>Open <strong>Settings &rarr; Snip &amp; Ask Managed</strong></li>
-          <li>Paste your key and start snipping</li>
-        </ol>
+        <div class="sa-activation-box">
+          <h2 class="sa-activation-title">Activate in 3 quick steps</h2>
+          <ol class="sa-activation-steps">
+            <li><span>Copy your license key from above, your confirmation email, or the billing portal.</span></li>
+            <li><span>Open <strong>Snip &amp; Ask &rarr; Settings &rarr; Managed Keys</strong>.</span></li>
+            <li><span>Paste the key to activate and pick your preferred model in the model selector.</span></li>
+          </ol>
+        </div>
 
-        <p class="success-note">
-          Your key has also been emailed to you by Dodo Payments. If the key doesn't activate immediately, wait 5
-          seconds and try again.
-        </p>
+        <div class="sa-troubleshooting">
+          <h3>Email delayed or need help?</h3>
+          <p>
+            Confirmation emails usually arrive within a minute or two&mdash;check your spam or promotions folder if you
+            don&rsquo;t see yours, or grab your key from the billing portal. If activation takes a moment right after
+            checkout, wait 5 seconds and try again. Still stuck? Email
+            <a href="mailto:saurav04042004@gmail.com?subject=Snip%20%26%20Ask%20License%20Key%20Help" class="sa-inline-link">saurav04042004@gmail.com</a>
+            with your order ID or ask on
+            <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener noreferrer" class="sa-inline-link">Discord</a>.
+          </p>
+        </div>
 
-        <div class="success-actions">
-          <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener" class="btn btn-secondary">
+        <div class="sa-success-actions">
+          <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-primary">
             Open Chrome Web Store
           </a>
-          <a href="/snip-and-ask/" class="link-arrow">
+          <a href="../index.html" class="sa-btn sa-btn-secondary">
             Back to Snip &amp; Ask
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
           </a>
         </div>
+
+        <p class="sa-trust-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Secure checkout and billing powered by Dodo Payments.</span>
+        </p>
       </section>
 
-      <section id="keyMissingView" class="box success-card">
-        <p class="hero-eyebrow" id="fallbackStatusBadge">Check Your Receipt</p>
-        <h1>Check your Dodo Payments email receipt<span class="accent">.</span></h1>
-        <p class="success-lead" id="fallbackMessage">
-          We couldn't find a license key in this URL. If you just completed a purchase, please check your email
-          receipt from Dodo Payments for your Managed Credit Key.
+      <section id="keyMissingView" class="sa-success-card">
+        <p class="sa-badge sa-badge-accent" id="fallbackStatusBadge">Order Confirmation</p>
+        <h1>Activate your Snip &amp; Ask Managed Key</h1>
+        <p class="sa-success-lead" id="fallbackMessage">
+          Your license key wasn&rsquo;t passed in this URL. If you just completed checkout, your key has been sent to
+          your confirmation email and is available in your billing portal.
         </p>
-        <p class="success-note">
-          Need help locating your key or order? Email
-          <a href="mailto:saurav04042004@gmail.com?subject=Snip%20%26%20Ask%20License%20Key%20Help" class="inline-accent-link">saurav04042004@gmail.com</a>
-          with your Dodo order ID.
-        </p>
-        <div class="success-actions">
-          <a href="/snip-and-ask/" class="btn btn-primary">Back to Snip &amp; Ask</a>
-          <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener" class="link-arrow">
-            Discord Support
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+
+        <div class="sa-activation-box">
+          <h2 class="sa-activation-title">Activate in 3 quick steps</h2>
+          <ol class="sa-activation-steps">
+            <li><span>Copy your license key from your confirmation email (or billing portal).</span></li>
+            <li><span>Open <strong>Snip &amp; Ask &rarr; Settings &rarr; Managed Keys</strong>.</span></li>
+            <li><span>Paste the key to activate and pick your preferred model in the model selector.</span></li>
+          </ol>
+        </div>
+
+        <div class="sa-troubleshooting">
+          <h3>Email delayed?</h3>
+          <p>
+            Delivery usually takes a minute or two, and spam or promotions filters can occasionally hold it. If you
+            still haven&rsquo;t received your license key after a few minutes, email
+            <a href="mailto:saurav04042004@gmail.com?subject=Snip%20%26%20Ask%20License%20Key%20Help" class="sa-inline-link">saurav04042004@gmail.com</a>
+            with your order ID or reach out on
+            <a href="https://discord.gg/hUdshmSxET" target="_blank" rel="noopener noreferrer" class="sa-inline-link">Discord</a>.
+          </p>
+        </div>
+
+        <div class="sa-success-actions">
+          <a href="../index.html" class="sa-btn sa-btn-primary">Back to Snip &amp; Ask</a>
+          <a href="https://chromewebstore.google.com/detail/bhbmfojjmimjpdkebhhipkffjkcglofo" target="_blank" rel="noopener noreferrer" class="sa-btn sa-btn-secondary">
+            Open Chrome Web Store
           </a>
         </div>
+
+        <p class="sa-trust-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Secure checkout and billing powered by Dodo Payments.</span>
+        </p>
       </section>
 
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>Snip &amp; Ask by Saurav Chourasia &middot; <span id="year"></span></p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/snip-and-ask/#pricing">Pricing</a>
-        <a href="/snip-and-ask/#refund-policy">Refund Policy</a>
-        <a href="/snip-and-ask/#terms">Terms</a>
-        <a href="/snip-and-ask/#privacy">Privacy</a>
-        <a href="/snip-and-ask/#contact">Contact</a>
+  <footer class="sa-footer">
+    <div class="sa-container sa-footer-inner">
+      <div class="sa-footer-meta">
+        <p class="sa-footer-brand">Snip &amp; Ask &middot; <span id="year"></span></p>
+        <p class="sa-footer-sub">Secure checkout and billing powered by Dodo Payments.</p>
+        <p class="sa-footer-sub sa-footer-built">Built by <a href="https://sauravchourasia.me/">Saurav Chourasia</a></p>
+      </div>
+
+      <nav class="sa-footer-nav" aria-label="Footer">
+        <a href="../index.html#pricing">Pricing</a>
+        <a href="../index.html#refund-policy">Refund Policy</a>
+        <a href="../index.html#terms">Terms</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#contact">Contact</a>
       </nav>
     </div>
   </footer>
 
-  <script src="/script.js?v=6" defer></script>
-  <script src="/snip-and-ask/success/success.js?v=1" defer></script>
+  <script src="./success.js?v=2" defer></script>
 </body>
 </html>

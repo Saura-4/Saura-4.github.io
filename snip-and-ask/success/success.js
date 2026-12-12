@@ -1,3 +1,33 @@
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
+
+const menuBtn = document.getElementById("saMenuBtn");
+const nav = document.getElementById("saNav");
+
+if (menuBtn && nav) {
+  menuBtn.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("is-open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
+    }
+  });
+}
+
 const params = new URLSearchParams(window.location.search);
 const licenseKey = (params.get("license_key") || "").trim();
 const status = (params.get("status") || "").trim().toLowerCase();
@@ -18,12 +48,20 @@ if (licenseKey && successView && missingView && keyCodeEl) {
   successView.hidden = false;
   missingView.hidden = true;
 } else if (missingView) {
-  if (fallbackStatusBadge && status && status !== "succeeded") {
-    fallbackStatusBadge.textContent = `Payment Status: ${status}`;
+  if (fallbackStatusBadge && status) {
+    fallbackStatusBadge.textContent =
+      status === "succeeded" ? "Payment Succeeded" : `Payment Status: ${status}`;
+    if (status === "succeeded") {
+      fallbackStatusBadge.classList.remove("sa-badge-accent");
+      fallbackStatusBadge.classList.add("sa-badge-success");
+    } else {
+      fallbackStatusBadge.classList.remove("sa-badge-accent");
+      fallbackStatusBadge.classList.add("sa-badge-warning");
+    }
   }
   if (fallbackMessage && status && status !== "succeeded") {
     fallbackMessage.textContent =
-      "Your payment did not return an active license key. If you were charged, please check your email receipt from Dodo Payments or contact support below.";
+      "Your payment did not return an active license key. If you were charged, please check your confirmation email or billing portal, or contact support below.";
   }
   missingView.hidden = false;
   if (successView) successView.hidden = true;
